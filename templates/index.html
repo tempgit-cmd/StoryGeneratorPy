@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Story Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">
+                <i class="fas fa-book-open"></i>
+                Random Story Generator
+            </h1>
+            <p class="subtitle">Create magical stories with the power of randomness</p>
+        </header>
+
+        <main class="main-content">
+            <div class="controls">
+                <button id="generateBtn" class="btn btn-primary">
+                    <i class="fas fa-magic"></i>
+                    Generate Story
+                </button>
+                <button id="generateCustomBtn" class="btn btn-secondary">
+                    <i class="fas fa-scroll"></i>
+                    Generate Detailed Story
+                </button>
+            </div>
+
+            <div id="loadingSpinner" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Crafting your story...</p>
+            </div>
+
+            <div id="storyContainer" class="story-container hidden">
+                <div class="story-header">
+                    <h2><i class="fas fa-feather-alt"></i> Your Story</h2>
+                    <button id="copyBtn" class="btn btn-copy" title="Copy story">
+                        <i class="fas fa-copy"></i>
+                    </button>
+                </div>
+                <div id="storyText" class="story-text"></div>
+                
+                <div id="storyElements" class="story-elements hidden">
+                    <h3><i class="fas fa-puzzle-piece"></i> Story Elements</h3>
+                    <div class="elements-grid">
+                        <div class="element">
+                            <span class="element-label">Character:</span>
+                            <span id="character" class="element-value"></span>
+                        </div>
+                        <div class="element">
+                            <span class="element-label">Setting:</span>
+                            <span id="setting" class="element-value"></span>
+                        </div>
+                        <div class="element">
+                            <span class="element-label">Conflict:</span>
+                            <span id="conflict" class="element-value"></span>
+                        </div>
+                        <div class="element">
+                            <span class="element-label">Resolution:</span>
+                            <span id="resolution" class="element-value"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats">
+                <div class="stat-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Stories Generated: <span id="storyCount">0</span></span>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>Made with <i class="fas fa-heart"></i> by Shubhranshu Pandey</p>
+        </footer>
+    </div>
+
+    <div id="notification" class="notification hidden">
+        <i class="fas fa-check-circle"></i>
+        <span>Story copied to clipboard!</span>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
